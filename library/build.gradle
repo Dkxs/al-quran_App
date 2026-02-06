@@ -1,0 +1,118 @@
+plugins {
+    id 'com.android.library'
+    id 'kotlin-android'
+    id 'kotlin-kapt'
+    id 'org.jetbrains.kotlin.plugin.compose'
+//    id 'maven-publish'
+}
+
+project.ext.set("kotlin_version", "1.9.21")
+
+android {
+    compileSdk 35
+
+    defaultConfig {
+        minSdk 21
+        targetSdk 35
+        multiDexEnabled true
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        vectorDrawables {
+            useSupportLibrary true
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+    buildFeatures {
+        compose true
+    }
+//    composeOptions {
+//        kotlinCompilerExtensionVersion '1.5.7'
+//    }
+    packagingOptions {
+        resources {
+            excludes += '/META-INF/{AL2.0,LGPL2.1}'
+        }
+    }
+    namespace 'id.dreamfighter.android.compose.tojson'
+}
+
+dependencies {
+
+    implementation 'androidx.core:core-ktx:1.10.0'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation "com.squareup.moshi:moshi:1.13.0"
+    implementation "com.squareup.moshi:moshi-kotlin:1.13.0"
+    implementation "com.squareup.moshi:moshi-adapters:1.13.0"
+    implementation "com.github.bumptech.glide:compose:1.0.0-alpha.1"
+    implementation 'androidx.media3:media3-exoplayer-hls:1.5.1'
+
+    implementation "io.github.kevinnzou:compose-webview:0.33.6"
+
+    implementation 'androidx.media3:media3-exoplayer:1.5.1'
+    implementation "androidx.media3:media3-ui:1.5.1"
+    kapt 'com.squareup.moshi:moshi-kotlin-codegen:1.13.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.8.7'
+    implementation 'androidx.activity:activity-compose:1.10.1'
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+    // Compose
+    implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version") // or a different stdlib variant
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
+    implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.8.22"))
+    implementation(platform("androidx.compose:compose-bom:2025.02.00"))
+    implementation "androidx.compose.ui:ui"
+    implementation "androidx.compose.material:material"
+    implementation "androidx.compose.ui:ui-tooling-preview"
+    implementation 'androidx.compose.animation:animation'
+    //androidTestImplementation "androidx.compose.ui:ui-test-junit4:$compose_version"
+    debugImplementation "androidx.compose.ui:ui-tooling"
+
+    // Image
+    implementation "io.coil-kt:coil-compose:2.4.0"
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+}
+
+//publishing {
+//    repositories {
+//        maven {
+//            credentials {
+//                username localProperties["nexus.username"]
+//                password localProperties["nexus.password"]
+//            }
+//            // change to point to your repo, e.g. http://my.org/repo
+//            url = 'https://nexus.bandung.dev/repository/maven-bd/'
+//        }
+//    }
+//    publications {
+//        release(MavenPublication) {
+//            groupId = 'com.github.dreamfighter'
+//            artifactId = 'json-layout-compose'
+//            version = '1.3.8'
+//            artifact("$buildDir/outputs/aar/${project.getName()}-release.aar")
+//            pom.withXml {
+//                def dependenciesNode = asNode().appendNode('dependencies')
+//                configurations.implementation.allDependencies.each {
+//                    if(it.group != null && (it.name != null || "unspecified".equals(it.name)) && it.version != null)
+//                    {
+//                        def dependencyNode = dependenciesNode.appendNode('dependency')
+//                        dependencyNode.appendNode('groupId', it.group)
+//                        dependencyNode.appendNode('artifactId', it.name)
+//                        dependencyNode.appendNode('version', it.version)
+//                    }
+//                }
+//
+//            }
+//        }
+//    }
+//}
